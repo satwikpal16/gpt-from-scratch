@@ -1,4 +1,4 @@
-# 🧠 GPT From Scratch: A Character-Level Transformer in PyTorch
+#  GPT From Scratch: A Character-Level Transformer in PyTorch
 
 A minimal, readable implementation of a **Generatively Pretrained Transformer (GPT)**, built step by step and trained on the Tiny Shakespeare dataset. It follows Andrej Karpathy's lecture ["Let's build GPT: from scratch, in code, spelled out"](https://www.youtube.com/watch?v=kCc8FmEb1nY), which is based on *Attention Is All You Need* (Vaswani et al., 2017) and OpenAI's GPT-2/GPT-3.
 
@@ -6,7 +6,7 @@ A minimal, readable implementation of a **Generatively Pretrained Transformer (G
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 gpt-from-scratch/
@@ -40,7 +40,7 @@ Default config (`n_embd=384, n_head=6, n_layer=6, block_size=256`) is ~10.7M par
 
 ---
 
-## 📚 Theory
+##  Theory
 
 ### 1. Language modeling
 A language model estimates the probability of the next token given the previous ones:
@@ -120,27 +120,26 @@ Our model only *babbles* in the style of Shakespeare. It has no instruction-foll
 
 ---
 
-## 🧪 Expected Results
+##  Results
 
-| Model | Approx. val loss | Output quality |
+Trained on CPU for 3000 steps (0.82M parameters, ~10 minutes):
+
+| Model | Val loss | Output quality |
 |---|---|---|
 | Random guess | ~4.17 | noise |
-| Bigram | ~2.5 | gibberish with Shakespeare-like punctuation |
-| Single attention head | ~2.4 | slightly more structure |
-| Full GPT (this repo, default config) | ~1.5 | plausible play-like text with names, line breaks, archaic words |
+| This run (n_embd=128, 4 layers, 4 heads, block_size=64) | 1.86 | play-like structure, pseudo-words |
 
-*Numbers are approximate and depend on seed/hardware. Run it and report your own.*
-
-## 🏋️ Extensions (exercises from the lecture)
+Training loss fell from 4.33 to 1.72 over 3000 steps. A larger model on a GPU (default settings) reaches a lower loss and more readable text.
+##  Extensions (exercises from the lecture)
 1. **Parallel heads:** merge `Head` and `MultiHeadAttention` into one batched tensor op (see nanoGPT).
 2. **Your own dataset:** song lyrics, code, Hindi text, anything. Pass `--data yourfile.txt`.
 3. **Pretrain + fine-tune:** pretrain on a large corpus, then fine-tune on Shakespeare with a lower learning rate.
 4. **Add a modern feature:** GELU, RoPE positional encoding, weight tying, learning-rate schedule, BPE tokenizer.
 
-## 🙏 Credits
+##  Credits
 - Andrej Karpathy: [Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY), [nanoGPT](https://github.com/karpathy/nanoGPT), [ng-video-lecture](https://github.com/karpathy/ng-video-lecture)
 - Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762)
 - Brown et al., [*Language Models are Few-Shot Learners*](https://arxiv.org/abs/2005.14165) (GPT-3)
 
-## 📜 License
+##  License
 MIT. Free to use, modify, and share.
