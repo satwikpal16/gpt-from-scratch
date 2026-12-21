@@ -19,7 +19,7 @@ gpt-from-scratch/
 └── README.md
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 git clone <your-repo-url> && cd gpt-from-scratch
